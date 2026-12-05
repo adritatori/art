@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adrita Rahman Tory | AI Safety &amp; Security Researcher</title>
-<meta name="description" content="Adrita Rahman Tory, independent researcher in AI safety, security and alignment. 11 peer-reviewed papers on intrusion detection, adversarial ML, federated learning, LLM agent security and AI collusion. Papers, CV, essays and videos.">
+<meta name="description" content="Adrita Rahman Tory, independent researcher in AI safety, security and alignment. 10 peer-reviewed papers on intrusion detection, adversarial ML, federated learning, LLM agent security and AI collusion. Papers, CV, essays and videos.">
 <meta property="og:title" content="Adrita Rahman Tory | AI Safety & Security Researcher">
 <meta property="og:type" content="website">
 <meta property="og:image" content="profile-web.jpg">
@@ -1151,9 +1151,17 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 .projects .card .tag { align-self: flex-start; }
 .p-voices .label::before { color: #000; filter: invert(1); }
 @media (max-width: 899px), (max-height: 559px) { .vertical .p-research .areas { grid-template-columns: 1fr; } .projects .card { grid-template-columns: 1fr; } }
+
+/* paper background video across the whole site */
+body { background: #fff; }
+.site-bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; opacity: .5; }
+.nav { background: rgba(250,250,250,.82); }
+.search { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .site-bg { display: none; } }
 </style>
 </head>
 <body>
+<video class="site-bg" id="siteBg" muted loop playsinline preload="none" poster="paper-bg.jpg" data-src="reviews-bg.mp4" aria-hidden="true" tabindex="-1"></video>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
 </defs></svg>
@@ -1581,12 +1589,6 @@ const PUBS = [
     venue: 'IEEE iCOSTE 2026', links: []
   },
   {
-    id: 'devsecops', type: 'conference', status: 'accepted', year: 2026, topics: ['llm'],
-    title: 'DevSecOps 2.0: Shift-Up and a Sec-Trust-Gov Model for AI-Enabled Software Development',
-    authors: ['Tonmoy, T. R.', 'Tory, A. R.', 'Hasan, K. F.'],
-    venue: 'IEEE ICCIT 2026', links: []
-  },
-  {
     id: 'healthcare', type: 'conference', status: 'presented', year: 2026, topics: ['llm'],
     title: 'A Decade of Healthcare Cyber Threats: Empirical Analysis, Evidence-Based Prioritisation, and AI Threat Model',
     authors: ['Rahi, S. M.', 'Siddika, A.', 'Maruf, I. H.', 'Rahaman, M. A.', 'Hasan, K. F.', 'Tory, A. R.'],
@@ -1987,6 +1989,16 @@ fetch('https://adrita.goatcounter.com/counter/TOTAL.json')
     el.style.transitionDelay = ((el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0) % 6) * 70 + 'ms';
     io.observe(el);
   });
+})();
+</script>
+<script>
+(function () {
+  const v = document.getElementById('siteBg'); if (!v) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save) { v.remove(); return; }
+  v.src = v.dataset.src; v.play().catch(() => {});
+  document.addEventListener('visibilitychange', () => document.hidden ? v.pause() : v.play().catch(() => {}));
 })();
 </script>
 </body>
