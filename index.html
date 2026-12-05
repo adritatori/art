@@ -661,7 +661,7 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
   .swipe-hint { font-family: var(--serif); color: var(--forest); }
 }
 
-.news.short li:nth-child(n+6) { display: none; }
+.news.short li:nth-child(n+4) { display: none; }
 .news-more { margin-top: 6px; }
 
 /* ═══ TYPE SYSTEM v2 — condensed grotesk posters (roman + italic, one family) ═══ */
@@ -1158,6 +1158,12 @@ body { background: #fff; }
 .nav { background: rgba(250,250,250,.82); }
 .search { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .site-bg { display: none; } }
+
+/* section order v2 */
+.vertical .p-news { display: block; }
+.p-news .news { max-width: 760px; }
+.vertical .p-work { grid-template-columns: 1fr; }
+.p-work .roles { grid-template-columns: 1fr 1fr; max-width: 1100px; }
 </style>
 </head>
 <body>
@@ -1210,6 +1216,34 @@ body { background: #fff; }
       <li><a href="https://medium.com/@radrita245" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.3" ry="6.4"/><ellipse cx="17" cy="12" rx="3.2" ry="6"/><ellipse cx="22.2" cy="12" rx="1.2" ry="5.4"/></svg></a></li>
       <li><a href="https://www.youtube.com/channel/UCAg9m4GPPEmung1wAQuYUJw" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a></li>
   </ul>
+</section>
+
+
+
+
+
+
+<!-- ═══ NEWS ═══ -->
+<section class="panel p-news" id="latest">
+  <div>
+    <h2 class="label tilt-l sticker">Recent <span class="thin">news</span></h2>
+    <ul class="news short" id="news">
+    <li class="hot"><span class="when">Dec 2026</span>Started as <b>Project Manager</b> (part-time) at Cyber Research Hub, BUBT, leading delivery of a government-funded innovation project alongside my research role.</li>
+    <li class="hot"><span class="when">2026</span>Survey on decentralization for multi-stakeholder 6G networks under review at <i>Future Internet</i> (revisions requested). Preprint out.</li>
+    <li class="hot"><span class="when">Nov 2026</span>Released <b>SwarmGate</b> code and logs (with Apart Research): an outside gateway that stops forged identities and permissions in AI agent swarms, and shows what it cannot stop.</li>
+    <li class="hot"><span class="when">Oct 2026</span>Built <b>Collusion Evidence Lab</b> in an Apart Research sprint: tools to spot AI agents secretly coordinating prices from their logs. Submitted the report <i>Oversight Removes the Evidence, Not the Harm</i> to the AI Collusion Research Sprint (Oct 25).</li>
+    <li class="hot"><span class="when">Oct 2026</span>Completed the Technical AI Safety course, BlueDot Impact.</li>
+    <li class="hot"><span class="when">2026</span>Awarded the Erasmus Mundus CyberMACS Scholarship.</li>
+    <li><span class="when">2026</span>Submitted my master's thesis. Joined the Centre for Effective Altruism's Career Bootcamp.</li>
+    <li><span class="when">2026</span>Two papers accepted: IEEE CSDE 2026 and IEEE iCOSTE 2026.</li>
+    <li class="hot"><span class="when">2026</span>Four papers presented at ML4CS 2026: one as first author, three with students I mentor and colleagues.</li>
+    <li><span class="when">2025</span>Two journal articles published: <i>Computers &amp; Security</i> and <i>Education Sciences</i> (MDPI).</li>
+    <li><span class="when">2025</span>Papers presented at ICBDIML 2025 and ISSOTL 2025. Peer reviewer for COMPAS 2025.</li>
+    <li><span class="when">Aug 2025</span>Started a Professional Master's in IT at Jahangirnagar University.</li>
+    <li><span class="when">2025</span>Earned CompTIA Security+. Completed my B.Sc. in CSE at BUBT (Mar 2025).</li>
+  </ul>
+    <button class="btn news-more" id="newsMore" type="button" aria-expanded="false">Show all news ↓</button>
+  </div>
 </section>
 
 <!-- ═══ RESEARCH + PAPERS ═══ -->
@@ -1296,51 +1330,10 @@ body { background: #fff; }
   </div>
 </section>
 
-<!-- ═══ MENTEE REVIEWS ═══ -->
-<!-- Mentor/colleague recommendations: add a second block here when they arrive (copy a .review card). -->
-<section class="panel p-voices" id="voices">
-  <video class="bg-video" muted loop playsinline preload="none" data-src="reviews-bg.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div class="voices-inner">
-    <div class="voices-head">
-      <h2 class="label">Mentee <span class="thin">reviews</span></h2>
-      <span class="slider-nav"><button class="btn" id="revPrev" type="button" aria-label="Previous review">←</button><button class="btn" id="revNext" type="button" aria-label="Next review">→</button></span>
-    </div>
-    <div class="slider-wrap"><div class="reviews" id="reviews" tabindex="0" aria-label="Mentee reviews, scroll sideways">
-      <figure class="card review"><blockquote class="clamp">Adrita Rahman Tori Apu has been an incredible mentor to me for almost 1.5 years. Throughout this journey, she has never made me hesitate to approach her with any questions or confusion. What makes her mentorship special is how she builds confidence in you. She shares her experiences, gives you room to think independently, helps you identify your own mistakes, and allows you time to learn and improve without ever putting you under pressure. She never gets tired of teaching something new. Beyond professional guidance, her mental support has often given me a fresh spark of motivation when things felt difficult. My growth in research would not have been the same without her. She made me believe in my abilities and recognize my potential. These words will always fall short of what her mentorship means to me. I sincerely wish to see her achieve the most prestigious positions in her career. She truly deserves it.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
-        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sanjida Khanom</b><span>Student Researcher, Cyber Research Hub, BUBT</span><time>Nov 4, 2026</time></figcaption></figure>
-      <figure class="card review"><blockquote class="clamp">Adrita Apu mentored me throughout our healthcare cybersecurity project. She taught me how to identify attack techniques using the MITRE ATT&amp;CK framework and guided me through our research paper (accepted at ML4CS 2026) and blog from start to finish. This was also my first research paper at the Cyber Research Hub, and I learned so much through her guidance. What I value most about her mentorship is her constant encouragement, dedication, and willingness to help whenever I faced difficulties. She always pushed me to do better and think more critically. Her guidance helped me take research more seriously and grow as a researcher. I’m truly grateful for her support, patience, and everything I’ve learned from her.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
-        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sadia Mehrin Rahi</b><span>Former student mentee, BUBT</span><time>Nov 3, 2026</time></figcaption></figure>
-      <figure class="card review"><blockquote class="clamp">Ms. Adrita Rahman Tory is genuinely one of the best mentor I could have asked for. Being completely new to this field, I initially had so much to learn, but she made the entire journey feel seamless. She was always patient with me, never hesitated to answer even my most basic questions, and guided me through every step of the process with incredible care and clarity. What I appreciate most about her is that even when I felt stuck, overwhelmed, or couldn’t see a way forward, she helped me find possibilities I hadn’t even considered. She didn’t just tell me what to do; she showed me how to approach problems, think through challenges, and move forward step by step. Her patience, encouragement, and willingness to guide me have made a lasting impact on my learning journey. I will always be grateful for everything she has taught me and for the confidence she helped me build.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
-        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sreejonty Chakraborty</b><span>Undergraduate student researcher, BUBT</span><time>Nov 3, 2026</time></figcaption></figure>
-      <figure class="card review"><blockquote class="clamp">I actually understand research when I started work with you. Before that I used to do it just for the sake of doing it. You are a very good teacher, leader and mentor.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
-        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Ayesha Siddika</b><span>Intern, AI Automation &amp; Process Development (HRM), Walton Plaza</span><time>Nov 3, 2026</time></figcaption></figure>
-    </div></div>
-  </div>
-</section>
-
-<!-- ═══ ONGOING, NEWS & PAST WORK ═══ -->
+<!-- ═══ EXPERIENCE ═══ -->
 <section class="panel p-work" id="work">
   <div>
-    <h2 class="label tilt-l sticker">Recent <span class="thin">news</span></h2>
-    <ul class="news short" id="news">
-    <li class="hot"><span class="when">Dec 2026</span>Started as <b>Project Manager</b> (part-time) at Cyber Research Hub, BUBT, leading delivery of a government-funded innovation project alongside my research role.</li>
-    <li class="hot"><span class="when">2026</span>Survey on decentralization for multi-stakeholder 6G networks under review at <i>Future Internet</i> (revisions requested). Preprint out.</li>
-    <li class="hot"><span class="when">Nov 2026</span>Released <b>SwarmGate</b> code and logs (with Apart Research): an outside gateway that stops forged identities and permissions in AI agent swarms, and shows what it cannot stop.</li>
-    <li class="hot"><span class="when">Oct 2026</span>Built <b>Collusion Evidence Lab</b> in an Apart Research sprint: tools to spot AI agents secretly coordinating prices from their logs. Submitted the report <i>Oversight Removes the Evidence, Not the Harm</i> to the AI Collusion Research Sprint (Oct 25).</li>
-    <li class="hot"><span class="when">Oct 2026</span>Completed the Technical AI Safety course, BlueDot Impact.</li>
-    <li class="hot"><span class="when">2026</span>Awarded the Erasmus Mundus CyberMACS Scholarship.</li>
-    <li><span class="when">2026</span>Submitted my master's thesis. Joined the Centre for Effective Altruism's Career Bootcamp.</li>
-    <li><span class="when">2026</span>Two papers accepted: IEEE CSDE 2026 and IEEE iCOSTE 2026.</li>
-    <li class="hot"><span class="when">2026</span>Four papers presented at ML4CS 2026: one as first author, three with students I mentor and colleagues.</li>
-    <li><span class="when">2025</span>Two journal articles published: <i>Computers &amp; Security</i> and <i>Education Sciences</i> (MDPI).</li>
-    <li><span class="when">2025</span>Papers presented at ICBDIML 2025 and ISSOTL 2025. Peer reviewer for COMPAS 2025.</li>
-    <li><span class="when">Aug 2025</span>Started a Professional Master's in IT at Jahangirnagar University.</li>
-    <li><span class="when">2025</span>Earned CompTIA Security+. Completed my B.Sc. in CSE at BUBT (Mar 2025).</li>
-  </ul>
-    <button class="btn news-more" id="newsMore" type="button" aria-expanded="false">Show all news ↓</button>
-  </div>
-  <div>
-    <h2 class="label tilt-r sticker">Research <span class="thin">roles</span></h2>
+    <h2 class="label">Experience</h2>
     <div class="roles" id="roles">
       <div class="role card">
         <h3>University Research Assistant</h3>
@@ -1452,6 +1445,27 @@ body { background: #fff; }
   </div>
 </section>
 
+<!-- ═══ MENTEE REVIEWS ═══ -->
+<!-- Mentor/colleague recommendations: add a second block here when they arrive (copy a .review card). -->
+<section class="panel p-voices" id="voices">
+  <video class="bg-video" muted loop playsinline preload="none" data-src="reviews-bg.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="voices-inner">
+    <div class="voices-head">
+      <h2 class="label">Mentee <span class="thin">reviews</span></h2>
+      <span class="slider-nav"><button class="btn" id="revPrev" type="button" aria-label="Previous review">←</button><button class="btn" id="revNext" type="button" aria-label="Next review">→</button></span>
+    </div>
+    <div class="slider-wrap"><div class="reviews" id="reviews" tabindex="0" aria-label="Mentee reviews, scroll sideways">
+      <figure class="card review"><blockquote class="clamp">Adrita Rahman Tori Apu has been an incredible mentor to me for almost 1.5 years. Throughout this journey, she has never made me hesitate to approach her with any questions or confusion. What makes her mentorship special is how she builds confidence in you. She shares her experiences, gives you room to think independently, helps you identify your own mistakes, and allows you time to learn and improve without ever putting you under pressure. She never gets tired of teaching something new. Beyond professional guidance, her mental support has often given me a fresh spark of motivation when things felt difficult. My growth in research would not have been the same without her. She made me believe in my abilities and recognize my potential. These words will always fall short of what her mentorship means to me. I sincerely wish to see her achieve the most prestigious positions in her career. She truly deserves it.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
+        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sanjida Khanom</b><span>Student Researcher, Cyber Research Hub, BUBT</span><time>Nov 4, 2026</time></figcaption></figure>
+      <figure class="card review"><blockquote class="clamp">Adrita Apu mentored me throughout our healthcare cybersecurity project. She taught me how to identify attack techniques using the MITRE ATT&amp;CK framework and guided me through our research paper (accepted at ML4CS 2026) and blog from start to finish. This was also my first research paper at the Cyber Research Hub, and I learned so much through her guidance. What I value most about her mentorship is her constant encouragement, dedication, and willingness to help whenever I faced difficulties. She always pushed me to do better and think more critically. Her guidance helped me take research more seriously and grow as a researcher. I’m truly grateful for her support, patience, and everything I’ve learned from her.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
+        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sadia Mehrin Rahi</b><span>Former student mentee, BUBT</span><time>Nov 3, 2026</time></figcaption></figure>
+      <figure class="card review"><blockquote class="clamp">Ms. Adrita Rahman Tory is genuinely one of the best mentor I could have asked for. Being completely new to this field, I initially had so much to learn, but she made the entire journey feel seamless. She was always patient with me, never hesitated to answer even my most basic questions, and guided me through every step of the process with incredible care and clarity. What I appreciate most about her is that even when I felt stuck, overwhelmed, or couldn’t see a way forward, she helped me find possibilities I hadn’t even considered. She didn’t just tell me what to do; she showed me how to approach problems, think through challenges, and move forward step by step. Her patience, encouragement, and willingness to guide me have made a lasting impact on my learning journey. I will always be grateful for everything she has taught me and for the confidence she helped me build.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
+        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Sreejonty Chakraborty</b><span>Undergraduate student researcher, BUBT</span><time>Nov 3, 2026</time></figcaption></figure>
+      <figure class="card review"><blockquote class="clamp">I actually understand research when I started work with you. Before that I used to do it just for the sake of doing it. You are a very good teacher, leader and mentor.</blockquote><button class="more" type="button" aria-expanded="false">read more</button>
+        <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>Ayesha Siddika</b><span>Intern, AI Automation &amp; Process Development (HRM), Walton Plaza</span><time>Nov 3, 2026</time></figcaption></figure>
+    </div></div>
+  </div>
+</section>
 
 <!-- ═══ CONTACT ═══ -->
 <section class="panel p-contact" id="contact">
@@ -1960,7 +1974,7 @@ const PUBS = [
 (function () {
   const list = document.getElementById('news'), b = document.getElementById('newsMore');
   if (!list || !b) return;
-  if (list.children.length <= 5) { b.hidden = true; return; }
+  if (list.children.length <= 3) { b.hidden = true; return; }
   b.addEventListener('click', () => {
     const open = list.classList.toggle('short') === false;
     b.textContent = open ? 'Show fewer ↑' : 'Show all news ↓'; b.setAttribute('aria-expanded', String(open));
