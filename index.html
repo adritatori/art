@@ -8,12 +8,11 @@
 <meta property="og:title" content="Adrita Rahman Tory | AI Safety & Security Researcher">
 <meta property="og:type" content="website">
 <meta property="og:image" content="profile-web.jpg">
-<link rel="preload" as="image" href="profile-cutout.webp">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper:  #f4f8f3;
@@ -884,6 +883,100 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
   .art-lens { width: 100%; } .art-lens i { left: -20vw; right: -20vw; height: 180px; }
   .art-lens i:nth-child(1) { top: 10px; } .art-lens i:nth-child(2) { top: 150px; left: -16vw; right: -24vw; } .art-lens i:nth-child(3) { top: 290px; }
 }
+
+/* ═══ MINIMAL v3 — quiet editorial grotesk, black & white, lots of air ═══ */
+:root {
+  --display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --serif: var(--display); --body: var(--display); --mono: var(--display); --hand: var(--display);
+  --ink: #111; --soft: #555; --faint: #999; --hair: #e6e6e6;
+}
+body { background: #fff; font-size: 15px; letter-spacing: -.005em; }
+.art, .art-burst, .art-glow, .art-blobs, .art-star, .art-lens { display: none !important; }
+
+/* nav */
+.nav { background: rgba(255,255,255,.95); border-bottom: 0; }
+.nav .logo { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0; }
+.nav .logo span { display: none; }
+.nav ul a { font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.nav ul a:hover, .nav ul a.on { color: var(--ink); }
+.btn { font-size: 11.5px; font-weight: 500; text-transform: none; letter-spacing: 0; padding: 6px 13px; }
+.btn.dark { background: var(--ink); border-color: var(--ink); }
+.btn.pink { border-color: var(--ink); color: var(--ink); }
+.btn.pink:hover { background: var(--ink); color: #fff; }
+
+/* headings: large, light, uppercase, numbered ( 01 ) */
+main { counter-reset: sec; }
+.label { counter-increment: sec; position: relative; font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(36px, 4.2vw, 64px); line-height: .95; letter-spacing: -.04em; }
+.label::before { content: "( " counter(sec, decimal-leading-zero) " )"; position: absolute; left: 0; top: -26px;
+  font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1; display: block; }
+.label::after { display: none; }
+.label .thin { font-family: var(--display); font-style: normal; font-weight: 400; text-transform: uppercase; color: var(--ink); letter-spacing: -.04em; }
+.panel, .vertical .panel { border-bottom: 0; }
+.vertical .panel { padding-top: 110px; padding-bottom: 60px; }
+
+/* small print */
+.kicker, h3.sub, .help-item .go, .reader h3, .area h3 { font-weight: 500; font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+h3.sub::before { content: "●"; font-size: 7px; color: var(--ink); }
+h3.sub::after { border-top: 1px solid var(--hair); }
+.hand, .count, .swipe-hint { font-family: var(--display); font-style: normal; font-weight: 400; font-size: 13px !important; color: var(--soft); }
+.help-item .num, .news .when, .p-work .news .when, .tl .when, .timeline.h4 .tl .when { font-family: var(--display); font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink); }
+.pub .venue, .role .where { font-family: var(--display); font-style: italic; font-size: 13px; }
+.review blockquote { font-family: var(--display); font-style: normal; font-weight: 400; font-size: 15px; line-height: 1.55; }
+
+/* green → black, everywhere */
+.tag.pub, .tag.live { background: var(--ink); border-color: var(--ink); }
+.tag.acc, .tag.rev { border-color: var(--ink); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); }
+.star-list li::before { content: "—"; color: var(--soft); font-size: 12px; top: 1px; }
+.news li.hot::before { background: var(--ink); border-color: var(--ink); }
+.role.now { border-top-color: var(--ink); }
+.review .stars { color: var(--ink); }
+.area svg * { stroke: var(--ink); stroke-width: 1.2; }
+.review .more, .ulink:hover, .post:hover, .help-item:hover h3 { color: var(--ink); }
+.p-voices .review { border-top: 1px solid var(--ink); background: #fff; }
+.p-voices .voices-head { margin-top: 0; }
+.p-work { padding-bottom: 60px !important; }
+
+/* ── HERO: meta row + right-aligned statement ── */
+.p-hero, .vertical .p-hero { display: block !important; min-height: 0; padding-top: calc(var(--navh) + 40px) !important; padding-bottom: 120px !important; }
+.hero-meta { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; line-height: 1.35; }
+.hero-meta span { color: var(--soft); }
+.hero-meta .r { text-align: right; }
+.hero-text { display: block; max-width: 760px; margin: 110px 0 0 auto; }
+.hero-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 4vw, 58px);
+  line-height: .98; letter-spacing: -.04em; }
+.hero-sub { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.15; letter-spacing: -.02em; margin-top: 8px; }
+.hero-line { font-size: 13.5px; line-height: 1.55; color: var(--soft); max-width: 380px; margin-top: 46px; }
+.profiles { margin-top: 22px; }
+
+/* ── MENTORING list ── */
+.p-help .help-item .num { font-size: 12px; }
+.p-help .help-item h3 { font-weight: 500; }
+
+/* ── CONTACT: plain white ── */
+.p-contact, .vertical .p-contact { background: #fff; color: var(--ink); padding-left: 4vw; padding-right: 4vw; }
+.vertical .p-contact { max-width: 1480px !important; margin: 0 auto; }
+.p-contact .contact-card { padding: 0; color: var(--ink); }
+.p-contact .contact-card .label { font-size: clamp(36px, 4.2vw, 64px); }
+.p-contact .contact-title { font-family: var(--display); font-size: 22px; font-weight: 400; text-transform: none; letter-spacing: -.02em; line-height: 1.2; }
+.p-contact .contact-links, .p-contact .footer-note { color: var(--ink); }
+.p-contact .kicker, .p-contact .small, .p-contact .footer-note { color: var(--soft); }
+.p-contact .contact-links .btn { border-color: var(--ink); color: var(--ink); }
+.p-contact .contact-links .btn:hover { background: var(--ink); color: #fff; }
+.p-contact .footer-note { margin-top: 60px; }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .hero-text { margin-top: 70px; }
+  .hero-title { font-size: clamp(30px, 9vw, 44px); }
+  .label { font-size: clamp(32px, 10vw, 46px); }
+  .vertical .panel { padding-top: 80px; }
+}
+
+.r-right, .r-proj { margin-top: 80px !important; }
+.label { margin-top: 26px; }
+.video .ratio { background: #efefef; }
+.p-contact .contact-title { font-size: 22px !important; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -921,33 +1014,20 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
 
 <!-- ═══ HERO ═══ -->
 <section class="panel p-hero" id="hero">
+  <div class="hero-meta">
+    <p>Adrita Rahman Tory<br><span>AI safety &amp; security researcher</span></p>
+    <p class="r">Dhaka, Bangladesh</p>
+  </div>
   <div class="hero-text">
-    <h1 class="sr-only">Adrita Rahman Tory</h1>
-    <div class="poster-top">
-      <span>AI Safety &amp; Security <sup>&copy;</sup></span>
-      <span class="r">Independent researcher<br><em>Dhaka, BD</em></span>
-    </div>
-    <p class="poster-name" aria-hidden="true"><span class="n1">Adrita</span><span class="n2">Rahman Tory</span></p>
-    <p class="hero-line">AI safety &amp; security researcher. Currently Research Assistant and Project Manager at Cyber Research Hub, BUBT.</p>
-
+    <h1 class="hero-title">I&rsquo;m Adrita Rahman Tory, and I research how AI systems fail</h1>
+    <p class="hero-sub">and how to make them safer and more secure.</p>
+    <p class="hero-line">Currently Research Assistant and Project Manager at Cyber Research Hub, BUBT. 11 peer-reviewed papers on intrusion detection, adversarial ML, federated learning and AI agent security.</p>
     <div class="profiles">
       <a class="btn" href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a class="btn" href="https://github.com/adritatori" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/adrita-rahman/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn pink" href="#publications" data-go="publications">Read my papers →</a>
+      <a class="btn" href="#publications" data-go="publications">Papers →</a>
     </div>
-  </div>
-
-  <div class="hero-art">
-    <figure class="poster-frame">
-      <span class="pill tl-p">11 papers</span>
-      <span class="pill tr-p">AI safety</span>
-      <span class="corner bl-p">Cyber Research Hub</span>
-      <span class="corner br-p">BUBT</span>
-      <span class="side sl">( AI safety<br>&amp; security )</span>
-      <span class="side sr">Research<br>assistant <i>+</i><br>project<br>manager</span>
-      <div class="ph"><img src="profile-cutout.webp" alt="Portrait of Adrita Rahman Tory" width="700" height="900"></div>
-    </figure>
   </div>
 
   <svg class="doodle float hide-sm" style="right:3vw; top:calc(var(--navh) + 8px); width:48px; height:48px" viewBox="0 0 60 60" aria-hidden="true">
@@ -993,10 +1073,6 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
     <h2 class="label tilt-r sticker">Papers</h2>
     <span class="hand" style="font-size:21px">click any paper to read the summary, open the PDF, or copy a citation</span>
     <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
-<div class="art-burst" aria-hidden="true">
-    <svg viewBox="0 0 400 210"><line x1="200" y1="200" x2="10.0" y2="200.0"/><line x1="200" y1="200" x2="11.9" y2="173.0"/><line x1="200" y1="200" x2="17.7" y2="146.5"/><line x1="200" y1="200" x2="27.2" y2="121.1"/><line x1="200" y1="200" x2="40.2" y2="97.3"/><line x1="200" y1="200" x2="56.4" y2="75.6"/><line x1="200" y1="200" x2="75.6" y2="56.4"/><line x1="200" y1="200" x2="97.3" y2="40.2"/><line x1="200" y1="200" x2="121.1" y2="27.2"/><line x1="200" y1="200" x2="146.5" y2="17.7"/><line x1="200" y1="200" x2="173.0" y2="11.9"/><line x1="200" y1="200" x2="200.0" y2="10.0"/><line x1="200" y1="200" x2="227.0" y2="11.9"/><line x1="200" y1="200" x2="253.5" y2="17.7"/><line x1="200" y1="200" x2="278.9" y2="27.2"/><line x1="200" y1="200" x2="302.7" y2="40.2"/><line x1="200" y1="200" x2="324.4" y2="56.4"/><line x1="200" y1="200" x2="343.6" y2="75.6"/><line x1="200" y1="200" x2="359.8" y2="97.3"/><line x1="200" y1="200" x2="372.8" y2="121.1"/><line x1="200" y1="200" x2="382.3" y2="146.5"/><line x1="200" y1="200" x2="388.1" y2="173.0"/><line x1="200" y1="200" x2="390.0" y2="200.0"/></svg>
-    <span class="note n-b">( how AI systems<br>fail, and how<br>to stop it )</span>
-  </div>
   </div>
   <div class="toolbar" role="group" aria-label="Filter publications">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -1052,7 +1128,6 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
 <!-- ═══ MENTEE REVIEWS ═══ -->
 <!-- Mentor/colleague recommendations: add a second block here when they arrive (copy a .review card). -->
 <section class="panel p-voices" id="voices">
-  <div class="art art-glow" aria-hidden="true"><i></i><i></i></div>
   <video class="bg-video" muted loop playsinline preload="none" data-src="reviews-bg.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="voices-inner">
     <div class="voices-head">
@@ -1075,14 +1150,6 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
 
 <!-- ═══ ONGOING, NEWS & PAST WORK ═══ -->
 <section class="panel p-work" id="work">
-  <div class="art art-blobs" aria-hidden="true">
-    <svg viewBox="0 0 520 140">
-      <path d="M40 30c28-22 70-8 72 22 2 26-22 30-14 54 6 20-30 34-52 18C22 110 4 92 14 70c8-18 8-28 26-40z"/>
-      <path d="M150 62c10-34 54-46 78-22 18 18 2 34 18 52 16 18-6 42-36 34-20-6-30 6-50-6-22-14-20-34-10-58z"/>
-      <path d="M300 20c22 8 26 30 44 34 22 4 40 20 32 42-8 24-38 18-52 34-16 18-48 6-50-20-2-22 10-28 4-48-6-24 2-50 22-42z"/>
-      <path d="M430 40c24-14 62 0 66 30 4 26-18 30-10 52-28 16-48 4-64 8-26 6-40-18-28-40 8-14 8-36 36-50z"/>
-    </svg>
-  </div>
   <div>
     <h2 class="label tilt-l sticker">Recent <span class="thin">news</span></h2>
     <ul class="news short" id="news">
@@ -1157,7 +1224,6 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
 
 <!-- ═══ WRITING & CONTENT CREATION ═══ -->
 <section class="panel p-writing" id="writing">
-  <div class="art art-star" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M110.0 99.2 L196.0 100.0 L110.0 100.8Z M107.6 106.5 L167.9 167.9 L106.5 107.6Z M100.8 110.0 L100.0 196.0 L99.2 110.0Z M93.5 107.6 L32.1 167.9 L92.4 106.5Z M90.0 100.8 L4.0 100.0 L90.0 99.2Z M92.4 93.5 L32.1 32.1 L93.5 92.4Z M99.2 90.0 L100.0 4.0 L100.8 90.0Z M106.5 92.4 L167.9 32.1 L107.6 93.5Z"/><circle cx="100" cy="100" r="12"/></svg></div>
   <div id="essays">
     <h2 class="label tilt-l sticker">Essays <span class="thin">&amp; reflections</span></h2>
     <p class="small" style="margin-top:20px; max-width:440px">On ethics, power, poetry and being a person.</p>
@@ -1238,7 +1304,6 @@ h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-s
 
 <!-- ═══ CONTACT ═══ -->
 <section class="panel p-contact" id="contact">
-  <div class="art art-lens" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="contact-card">
     <h2 class="label tilt-r sticker">Let's <span class="thin">talk</span></h2>
     <p class="hand contact-title">open to research collaborations, mentoring and good conversations.</p>
