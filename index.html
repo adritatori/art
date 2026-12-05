@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper:  #f4f8f3;
@@ -977,9 +977,186 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 .label { margin-top: 26px; }
 .video .ratio { background: #efefef; }
 .p-contact .contact-title { font-size: 22px !important; color: var(--ink); }
+
+/* ═══ WHIMSY: rough pencil sketches that draw themselves + gentle motion ═══ */
+.sk path, .sk circle { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.6,.1,.3,1); }
+.sk svg, svg.sk { filter: url(#pencil); overflow: visible; }
+.sk.in path, .sk.in circle, .in .sk path, .in .sk circle { stroke-dashoffset: 0; }
+.no-rv .sk path, .no-rv .sk circle { stroke-dashoffset: 0; }
+
+/* hero circle + underline */
+.circ, .uline { position: relative; display: inline-block; }
+.sk-circ { position: absolute; left: -16%; top: -18%; width: 132%; height: 136%; pointer-events: none; }
+.sk-circ path { stroke-width: 2; transition-delay: .5s; }
+.sk-uline { position: absolute; left: -2%; bottom: -8px; width: 104%; height: 12px; pointer-events: none; }
+.sk-uline path { stroke-width: 1.8; transition-delay: 1.4s; transition-duration: .9s; }
+
+/* hero robot (left empty space) */
+.p-hero { position: relative; }
+.sk-robot { position: absolute; left: 6vw; top: calc(var(--navh) + 190px); width: clamp(170px, 17vw, 250px); margin: 0; }
+.sk-robot svg { display: block; width: 100%; height: auto; }
+.sk-robot path, .sk-robot circle { transition-duration: 2.2s; }
+.sk-robot figcaption { font-family: 'Caveat', cursive; font-size: 22px; text-align: center; margin-top: 2px; opacity: 0; transition: opacity .8s 1.8s; }
+.sk-robot.in figcaption { opacity: 1; }
+.sk-robot .arm { transform-origin: 146px 160px; transform-box: view-box; animation: wave 2.4s ease-in-out 2.4s infinite; }
+.sk-robot .eyes { transform-origin: 110px 92px; transform-box: view-box; animation: blinkeye 5s steps(1) 3s infinite; }
+.sk-robot .bulb { animation: bulb 1.6s ease-in-out infinite; }
+.sk-robot svg { animation: bob 4.5s ease-in-out infinite; }
+@keyframes wave { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-10deg); } }
+@keyframes blinkeye { 0%, 96% { transform: scaleY(1); } 97%, 99% { transform: scaleY(.1); } }
+@keyframes bulb { 0%,100% { fill: transparent; } 50% { fill: var(--ink); } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+
+/* section numbers get a scribbled ring */
+.label::before { padding: 6px 9px; margin-left: -9px; top: -32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M8 6 C22 1 48 2 55 10 C61 18 50 26 30 26 C12 26 2 20 4 13 C6 7 18 4 34 3 C42 3 48 4 52 6' fill='none' stroke='%23111' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+
+/* lightbulb next to mentoring */
+.p-help .help-head { position: relative; }
+.sk-bulb { position: absolute; right: 2vw; top: -10px; width: clamp(70px, 7vw, 100px); height: auto; }
+.sk-bulb .rays { animation: rays 1.8s ease-in-out 2s infinite; }
+@keyframes rays { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
+
+/* paper plane in contact */
+.p-contact { position: relative; }
+.sk-plane { position: absolute; right: 5vw; top: 40px; width: clamp(160px, 16vw, 240px); height: auto; }
+.sk-plane .trail { stroke-dasharray: 1; stroke-width: 1.3; }
+.sk-plane .plane path { transition-delay: 1.4s; transition-duration: .8s; }
+.sk-plane .plane { animation: glide 3.5s ease-in-out infinite; transform-box: fill-box; }
+@keyframes glide { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(5px,-6px) rotate(-4deg); } }
+
+/* reveal on scroll */
+.rv-on .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv-on .rv.in { opacity: 1; transform: none; }
+
+/* the little outline butterfly follows the cursor again (desktop only) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .butterfly { display: block !important; }
+  .butterfly path, .butterfly circle { fill: #fff; stroke: var(--ink); stroke-width: 1.1; }
+  .butterfly .body { fill: var(--ink); }
+}
+/* hand-drawn hover underline for links in lists */
+.post .ttl, .help-item h3 { background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 1px no-repeat; transition: background-size .35s ease; }
+.post:hover .ttl, .help-item:hover h3 { background-size: 100% 1px; }
+
+@media (max-width: 1100px) { .sk-robot { display: none; } }
+@media (max-width: 899px), (max-height: 559px) {
+  .sk-plane { position: relative; right: auto; top: auto; display: block; width: 150px; margin: 30px 0 0 auto; }
+  .sk-bulb { right: 0; top: -40px; width: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk path, .sk circle { transition: none; stroke-dashoffset: 0; }
+  .sk-robot *, .sk-robot svg, .sk-bulb .rays, .sk-plane .plane { animation: none !important; }
+  .sk-robot figcaption { opacity: 1; }
+  .rv-on .rv { opacity: 1; transform: none; }
+}
+
+.panel.p-hero > .sk-robot, .panel.p-contact > .sk-plane { position: absolute; }
+@media (max-width: 899px), (max-height: 559px) { .panel.p-contact > .sk-plane { position: relative; } }
+
+/* ── HERO v4: name, role, icons — compact ── */
+.p-hero, .vertical .p-hero { padding-top: calc(var(--navh) + 70px) !important; padding-bottom: 30px !important; }
+.hero-name { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 5vw, 72px); line-height: .95; letter-spacing: -.045em; }
+.hero-role { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.socials { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.socials a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--ink); border-radius: 50%; transition: background .2s, transform .25s; }
+.socials svg { width: 16px; height: 16px; fill: var(--ink); }
+.socials a:hover { background: var(--ink); transform: rotate(-8deg); }
+.socials a:hover svg { fill: #fff; }
+.socials a:hover text { fill: var(--ink); }
+.vertical .p-research { padding-top: 70px; }
+.count { display: none !important; }
+
+/* ═══ SLIDE LAYOUTS (Kasia-style) ═══ */
+/* research: big number + areas list */
+.vertical .p-research .r-left { display: grid; grid-template-columns: minmax(260px, .9fr) 1.1fr; column-gap: 6vw; align-items: start; }
+.p-research .r-left > .label { grid-column: 1 / -1; }
+.stat { margin-top: 30px; display: flex; flex-direction: column; }
+.stat-k { font-family: 'Cormorant Garamond', Georgia, serif; text-transform: uppercase; font-size: 15px; letter-spacing: .06em; line-height: 1.15; color: #8d8d8d; }
+.stat-n { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(160px, 19vw, 300px); line-height: .8; letter-spacing: -.04em; color: #9a9a9a; margin-top: 10px; }
+.vertical .p-research .areas { grid-template-columns: 1fr; gap: 0; margin-top: 34px; counter-reset: ar; }
+.p-research .area { counter-increment: ar; display: grid; grid-template-columns: 54px 1fr; gap: 0 16px; padding: 18px 0; border-top: 1px solid var(--hair); }
+.p-research .area::before { content: counter(ar, decimal-leading-zero); font-size: 12px; padding-top: 3px; }
+.p-research .area svg { display: none; }
+.p-research .area h3 { font-size: 20px; font-weight: 400; letter-spacing: -.02em; text-transform: uppercase; }
+.p-research .area p { font-size: 13.5px; }
+
+/* projects: "01 | TITLE | text" rows */
+.vertical .projects { display: block; counter-reset: pj; margin-top: 10px; }
+.p-research .r-proj .projects { counter-reset: none; }
+.r-proj { counter-reset: pj; }
+.projects .card { counter-increment: pj; display: grid; grid-template-columns: minmax(90px, 160px) minmax(200px, 1fr) 1.25fr; gap: 6px 4vw; padding: 34px 0; border-top: 1px solid var(--hair); }
+.projects .card::before { content: counter(pj, decimal-leading-zero); grid-row: 1 / span 3; font-size: clamp(54px, 6vw, 92px); font-weight: 400; line-height: .8; letter-spacing: -.05em; }
+.projects .card .tags { grid-column: 2; grid-row: 1; margin: 0; }
+.projects .card h3 { grid-column: 2; grid-row: 2; font-size: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.05; }
+.projects .card h3 .small { display: block; text-transform: none; font-size: 12px; font-weight: 400; letter-spacing: 0; margin-top: 6px; }
+.projects .card p { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-size: 13.5px; line-height: 1.6; }
+.projects .card .acts { grid-column: 3; grid-row: 3; }
+
+/* reviews: black quote slide */
+.p-voices, .vertical .p-voices { background: #0b0b0b; color: #fff; max-width: none !important; }
+.vertical .voices-inner { max-width: calc(min(100vw, 1480px) - 8vw); }
+.p-voices .label, .p-voices .label .thin { color: #fff; }
+.p-voices .label::before { color: #fff; filter: invert(1); }
+.p-voices .voices-head::before { content: "\201D"; display: block; width: 100%; font-family: Georgia, serif; font-size: 120px; line-height: .6; height: 50px; margin-bottom: 10px; }
+.p-voices .review { background: transparent !important; border-top: 1px solid #333 !important; color: #fff; }
+.p-voices .review blockquote { font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
+.p-voices .review figcaption { border-top-color: #333; color: #aaa; }
+.p-voices .review figcaption b, .p-voices .review .stars, .p-voices .review .more { color: #fff; }
+.p-voices .slider-nav .btn { border-color: #fff; color: #fff; }
+.p-voices .slider-nav .btn:hover { background: #fff; color: #000; }
+
+/* writing: one heading, three columns */
+.vertical .p-writing { grid-template-columns: 1fr 1fr 340px; }
+.p-writing .w-label { grid-column: 1 / -1; margin-bottom: 0; }
+.col-h { font-size: 12px; font-weight: 500; display: flex; gap: 10px; align-items: center; }
+.col-h::before { content: "●"; font-size: 7px; }
+.p-writing .posts { margin-top: 14px; }
+
+/* contact + mentoring merged */
+.vertical .p-contact { display: grid; grid-template-columns: 1fr; }
+.p-contact .contact-card { display: flex; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+.p-contact .contact-card .label { margin-right: 10px; }
+.help-block { margin-top: 60px; }
+.help-sub { display: flex; align-items: flex-end; justify-content: space-between; }
+.help-sub .sk-bulb { position: static; width: 64px; margin-bottom: -6px; }
+.help-block .help-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 18px 0 0; padding: 0; overflow: visible; }
+.help-block .help-list > li { flex: none; }
+.help-block .help-item { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 2px 12px; padding: 12px 0; min-height: 0; border-top: 1px solid var(--hair); }
+.help-block .help-item .num { grid-row: span 2; font-size: 12px; }
+.help-block .help-item h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.help-block .help-item p { grid-column: 2; margin: 0; font-size: 13px; }
+.help-block .help-item .go { grid-column: 3; grid-row: 1; padding: 0; font-size: 0; }
+.help-block .help-item .go::after { content: "↗"; font-size: 15px; }
+.p-contact .contact-links { margin-top: 50px; }
+.p-contact .contact-links .socials { margin-top: 0; }
+.panel.p-contact > .sk-plane { top: 70px; }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .vertical .p-research .r-left { display: block; }
+  .stat-n { font-size: 150px; }
+  .projects .card { grid-template-columns: 1fr; gap: 10px; }
+  .projects .card::before, .projects .card .tags, .projects .card h3, .projects .card p, .projects .card .acts { grid-column: 1; grid-row: auto; }
+  .vertical .p-writing { grid-template-columns: 1fr; }
+  .help-block .help-list { grid-template-columns: 1fr; }
+}
+
+/* no big numbers */
+.vertical .p-research .r-left { display: block; }
+.vertical .p-research .areas { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.projects .card { grid-template-columns: 44px minmax(200px, 1fr) 1.3fr; align-items: start; }
+.projects .card::before { font-size: 12px; line-height: 1.6; letter-spacing: 0; }
+.projects .card .tags { align-self: start; }
+.projects .card .tag { align-self: flex-start; }
+.p-voices .label::before { color: #000; filter: invert(1); }
+@media (max-width: 899px), (max-height: 559px) { .vertical .p-research .areas { grid-template-columns: 1fr; } .projects .card { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+</defs></svg>
 
 <nav class="nav" aria-label="Main">
   <a href="#hero" class="logo" data-go="hero">A.R.T.<span>✶</span></a>
@@ -1014,37 +1191,24 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 
 <!-- ═══ HERO ═══ -->
 <section class="panel p-hero" id="hero">
-  <div class="hero-meta">
-    <p>Adrita Rahman Tory<br><span>AI safety &amp; security researcher</span></p>
-    <p class="r">Dhaka, Bangladesh</p>
-  </div>
-  <div class="hero-text">
-    <h1 class="hero-title">I&rsquo;m Adrita Rahman Tory, and I research how AI systems fail</h1>
-    <p class="hero-sub">and how to make them safer and more secure.</p>
-    <p class="hero-line">Currently Research Assistant and Project Manager at Cyber Research Hub, BUBT. 11 peer-reviewed papers on intrusion detection, adversarial ML, federated learning and AI agent security.</p>
-    <div class="profiles">
-      <a class="btn" href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-      <a class="btn" href="https://github.com/adritatori" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/adrita-rahman/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="#publications" data-go="publications">Papers →</a>
-    </div>
-  </div>
-
-  <svg class="doodle float hide-sm" style="right:3vw; top:calc(var(--navh) + 8px); width:48px; height:48px" viewBox="0 0 60 60" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M30 6 L35 25 L54 30 L35 35 L30 54 L25 35 L6 30 L25 25 Z"/>
-  </svg>
-
-  <div class="scroll-hint" aria-hidden="true">
-    keep scrolling
-    <svg viewBox="0 0 70 30"><path class="draw d3" pathLength="1" d="M2 18 C 18 6, 34 26, 50 14 L66 15 M58 7 L66 15 L57 22" fill="none" stroke="#0e5e4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
+  <h1 class="hero-name">Adrita Rahman Tory</h1>
+  <p class="hero-role">AI Safety &amp; Security Researcher</p>
+  <ul class="socials" aria-label="Profiles">
+      <li><a href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></a></li>
+      <li><a href="https://github.com/adritatori" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/adrita-rahman/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+      <li><a href="https://www.researchgate.net/profile/Adrita-Rahman-Tory" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial, sans-serif" fill="#fff">RG</text></svg></a></li>
+      <li><a href="https://adritadecoded.substack.com/" target="_blank" rel="noopener" aria-label="Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v2.6H3zm0 5h18v2.6H3zm0 5h18v10l-9-5.1L3 22z"/></svg></a></li>
+      <li><a href="https://medium.com/@radrita245" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.3" ry="6.4"/><ellipse cx="17" cy="12" rx="3.2" ry="6"/><ellipse cx="22.2" cy="12" rx="1.2" ry="5.4"/></svg></a></li>
+      <li><a href="https://www.youtube.com/channel/UCAg9m4GPPEmung1wAQuYUJw" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a></li>
+  </ul>
 </section>
 
 <!-- ═══ RESEARCH + PAPERS ═══ -->
 <section class="panel p-research" id="research">
 
   <div class="r-left">
-    <h2 class="label tilt-l sticker">Research</h2>
+    <h2 class="label">Research</h2>
     <div class="areas" id="areas">
       <div class="area">
         <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 4 L44 11 L44 26 C 44 38, 35 45, 26 48 C 17 45, 8 38, 8 26 L8 11 Z"/><path d="M18 26 L24 32 L35 20"/></svg>
@@ -1071,7 +1235,6 @@ h3.sub::after { border-top: 1px solid var(--hair); }
   <div class="r-right" id="publications">
   <div class="pubs-head">
     <h2 class="label tilt-r sticker">Papers</h2>
-    <span class="hand" style="font-size:21px">click any paper to read the summary, open the PDF, or copy a citation</span>
     <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
   </div>
   <div class="toolbar" role="group" aria-label="Filter publications">
@@ -1132,7 +1295,6 @@ h3.sub::after { border-top: 1px solid var(--hair); }
   <div class="voices-inner">
     <div class="voices-head">
       <h2 class="label">Mentee <span class="thin">reviews</span></h2>
-      <span class="hand" style="font-size:21px">4 reviews · 5.0 average · shown as written</span>
       <span class="slider-nav"><button class="btn" id="revPrev" type="button" aria-label="Previous review">←</button><button class="btn" id="revNext" type="button" aria-label="Next review">→</button></span>
     </div>
     <div class="slider-wrap"><div class="reviews" id="reviews" tabindex="0" aria-label="Mentee reviews, scroll sideways">
@@ -1224,9 +1386,9 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 
 <!-- ═══ WRITING & CONTENT CREATION ═══ -->
 <section class="panel p-writing" id="writing">
+  <h2 class="label w-label">Writing</h2>
   <div id="essays">
-    <h2 class="label tilt-l sticker">Essays <span class="thin">&amp; reflections</span></h2>
-    <p class="small" style="margin-top:20px; max-width:440px">On ethics, power, poetry and being a person.</p>
+    <h3 class="col-h">Essays &amp; reflections</h3>
     <div class="posts">
       <a class="post card" href="https://medium.com/@radrita245/the-bengali-new-year-pahela-boisakh-%E0%A6%B6%E0%A7%81%E0%A6%AD-%E0%A6%A8%E0%A6%AC%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%B7-08b953a0cb49" target="_blank" rel="noopener">
         <span><span class="kicker">Culture</span><br><span class="ttl">The Bengali New Year: Pahela Boisakh (শুভ নববর্ষ)</span></span><span class="arrow">↗</span>
@@ -1249,8 +1411,7 @@ h3.sub::after { border-top: 1px solid var(--hair); }
     </div>
   </div>
   <div id="notes">
-    <h2 class="label tilt-r sticker">Technical <span class="thin">notes</span></h2>
-    <p class="small" style="margin-top:20px; max-width:440px">Things I wrote up while learning. Some are in Bengali.</p>
+    <h3 class="col-h">Technical notes</h3>
     <div class="posts">
       <a class="post card" href="https://adritadecoded.substack.com/p/what-the-hugging-face-incident-shows" target="_blank" rel="noopener">
         <span><span class="kicker">AI safety · new</span><br><span class="ttl">What the Hugging Face Incident Shows</span></span><span class="arrow">↗</span>
@@ -1268,8 +1429,7 @@ h3.sub::after { border-top: 1px solid var(--hair); }
     <p class="small" style="margin-top:20px">All posts on <a class="ulink" href="https://adritadecoded.substack.com/" target="_blank" rel="noopener">Substack</a> and <a class="ulink" href="https://medium.com/@radrita245" target="_blank" rel="noopener">Medium</a></p>
   </div>
   <div id="videos">
-    <h2 class="label tilt-l sticker">Videos</h2>
-    <p class="hand" style="margin-top:14px; font-size:21px">some of the things I think about</p>
+    <h3 class="col-h">Videos</h3>
     <div class="videos">
       <div class="video card">
       <div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/HXu6mz04zis" title="Video by Adrita Rahman Tory (1)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -1284,13 +1444,16 @@ h3.sub::after { border-top: 1px solid var(--hair); }
   </div>
 </section>
 
-<!-- ═══ MENTORING & COLLABORATION (quiet list, near the end) ═══ -->
-  <section class="panel p-help" id="help">
-    <div class="help-head">
-      <h2 class="label">Mentoring <span class="thin">&amp; collaboration</span></h2>
-      <p class="help-intro">Alongside my own research, I mentor students and collaborate on projects. If one of these sounds like you, read more or get in touch.</p>
-      <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
-    </div>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="panel p-contact" id="contact">
+  <div class="contact-card">
+    <h2 class="label tilt-r sticker">Let's <span class="thin">talk</span></h2>
+    <a class="btn dark big" href="https://tidycal.com/adritatori456" target="_blank" rel="noopener">Book a call with me ↗</a>
+  </div>
+  <svg class="sk sk-plane" viewBox="0 0 260 170" aria-hidden="true"><path class="trail" pathLength="1" d="M6 160 C56 166 92 128 72 100 C52 74 20 102 48 118 C88 140 150 96 196 52"/><g class="plane"><path pathLength="1" d="M198 50 L252 24 L228 76 L216 58 Z"/><path pathLength="1" d="M216 58 L252 24 M216 58 L214 72 L222 66"/></g></svg>
+  <div class="help-block" id="help">
+    <div class="help-sub"><h3 class="sub">Mentoring &amp; collaboration</h3><svg class="sk sk-bulb" viewBox="0 0 120 130" aria-hidden="true"><g class="rays"><path pathLength="1" d="M60 8 L60 0 M24 22 L17 15 M96 22 L103 15 M12 56 L3 56 M108 56 L117 56"/></g><path pathLength="1" d="M42 88 C30 78 24 66 26 52 C29 34 44 22 61 22 C79 23 94 37 94 55 C94 68 87 79 78 88 L77 100 L44 100 Z"/><path pathLength="1" d="M46 108 L76 108 M49 116 L73 116 M54 124 L68 124"/><path pathLength="1" d="M52 88 C50 72 56 64 60 60 C64 66 70 72 67 88"/></svg></div>
     <ul class="help-list">
       <li><a class="card help-item" href="help/mentorship.html"><span class="num">01 /</span><h3>Research Mentorship</h3><p>You have a fuzzy idea. We turn it into a question you can actually answer, and a plan.</p><span class="go">see how →</span></a></li>
       <li><a class="card help-item" href="help/research-projects.html"><span class="num">02 /</span><h3>Research Collaborations</h3><p>You have data or a half-done experiment. I help design it, run it and read the results honestly.</p><span class="go">see how →</span></a></li>
@@ -1300,30 +1463,16 @@ h3.sub::after { border-top: 1px solid var(--hair); }
       <li><a class="card help-item" href="help/career-guidance.html"><span class="num">06 /</span><h3>Career &amp; Pathway Guidance</h3><p>CVs, research statements and next steps into cybersecurity or AI safety.</p><span class="go">see how →</span></a></li>
       <li><a class="card help-item" href="help/beyond-the-lab.html"><span class="num">07 /</span><h3>Beyond the Lab</h3><p>Ethics, power, poetry, and the human side of AI. Happy to just talk.</p><span class="go">see how →</span></a></li>
     </ul>
-  </section>
-
-<!-- ═══ CONTACT ═══ -->
-<section class="panel p-contact" id="contact">
-  <div class="contact-card">
-    <h2 class="label tilt-r sticker">Let's <span class="thin">talk</span></h2>
-    <p class="hand contact-title">open to research collaborations, mentoring and good conversations.</p>
-    <p class="contact-sub">Tell me what you're working on, or where you're stuck, and we'll work out the next step together.</p>
-    <a class="btn dark big" href="https://tidycal.com/adritatori456" target="_blank" rel="noopener">Book a call with me ↗</a>
   </div>
-  <div class="contact-links">
-    <p class="kicker">find me elsewhere</p>
-    <div class="chips">
-      <a class="btn" href="CV.pdf" download="Adrita-Rahman-Tory-CV.pdf">CV ↓</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Adrita-Rahman-Tory" target="_blank" rel="noopener">ResearchGate ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/adrita-rahman/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/adritatori" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://adritadecoded.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
-      <a class="btn" href="https://medium.com/@radrita245" target="_blank" rel="noopener">Medium ↗</a>
-      <a class="btn" href="https://www.youtube.com/channel/UCAg9m4GPPEmung1wAQuYUJw" target="_blank" rel="noopener">YouTube ↗</a>
-    </div>
-    <p class="small" style="margin-top:16px">Based in Dhaka, Bangladesh</p>
-  </div>
+  <div class="contact-links"><ul class="socials" aria-label="Profiles">
+      <li><a href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></a></li>
+      <li><a href="https://github.com/adritatori" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/adrita-rahman/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+      <li><a href="https://www.researchgate.net/profile/Adrita-Rahman-Tory" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial, sans-serif" fill="#fff">RG</text></svg></a></li>
+      <li><a href="https://adritadecoded.substack.com/" target="_blank" rel="noopener" aria-label="Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v2.6H3zm0 5h18v2.6H3zm0 5h18v10l-9-5.1L3 22z"/></svg></a></li>
+      <li><a href="https://medium.com/@radrita245" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.3" ry="6.4"/><ellipse cx="17" cy="12" rx="3.2" ry="6"/><ellipse cx="22.2" cy="12" rx="1.2" ry="5.4"/></svg></a></li>
+      <li><a href="https://www.youtube.com/channel/UCAg9m4GPPEmung1wAQuYUJw" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a></li>
+  </ul></div>
   <p class="footer-note">© 2026 Adrita Rahman Tory · page written in plain HTML<span id="visits" hidden> · <span id="visitsN"></span> visits</span></p>
 </section>
 
@@ -1823,6 +1972,22 @@ fetch('https://adrita.goatcounter.com/counter/TOTAL.json')
   .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
   .then(function(d){ if(d && d.count){ document.getElementById('visitsN').textContent=d.count; document.getElementById('visits').hidden=false; } })
   .catch(function(){});
+</script>
+<script>
+/* whimsy: draw sketches + reveal blocks as they scroll into view */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { document.documentElement.classList.add('no-rv'); return; }
+  document.documentElement.classList.add('rv-on');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.sk').forEach(el => io.observe(el));
+  const sel = '.hero-title, .hero-sub, .hero-line, .label, .area, .projects .card, .post, .help-item, .review, .news li, .role, .tl, .video, .contact-sub';
+  document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add('rv');
+    el.style.transitionDelay = ((el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0) % 6) * 70 + 'ms';
+    io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
