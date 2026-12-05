@@ -8,11 +8,12 @@
 <meta property="og:title" content="Adrita Rahman Tory | AI Safety & Security Researcher">
 <meta property="og:type" content="website">
 <meta property="og:image" content="profile-web.jpg">
+<link rel="preload" as="image" href="profile-cutout.webp">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper:  #f4f8f3;
@@ -663,6 +664,226 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 
 .news.short li:nth-child(n+6) { display: none; }
 .news-more { margin-top: 6px; }
+
+/* ═══ TYPE SYSTEM v2 — condensed grotesk posters (roman + italic, one family) ═══ */
+:root {
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --serif:   'Barlow Condensed', 'Arial Narrow', sans-serif; /* italic accents now come from the same condensed family */
+  --body:    'Inter Tight', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --mono: var(--body); --hand: var(--serif);
+}
+body { letter-spacing: 0; }
+
+/* headings: tall, tight, mixed roman/italic like the reference posters */
+.label { font-family: var(--display); font-weight: 600; letter-spacing: -.012em; line-height: .86; }
+.label .thin { font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; letter-spacing: -.012em; color: var(--forest); }
+.nav .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0; }
+.nav .logo span { font-family: var(--display); font-style: normal; }
+
+/* small print: bold, tight caps (not wide-tracked) */
+.kicker, .poster-meta, h3.sub, .help-item .go, .reader h3, .area h3 { letter-spacing: .03em; font-weight: 600; }
+.nav ul a, .btn, .chip, .tag { letter-spacing: .04em; }
+h3.sub::before { content: "//"; color: var(--forest); font-weight: 600; letter-spacing: 0; }
+
+/* italic accents (numbers, dates, venues, quotes) */
+.help-item .num, .news .when, .p-work .news .when, .tl .when, .timeline.h4 .tl .when, .count, .hand, .swipe-hint {
+  font-family: var(--display); font-style: italic; font-weight: 500; letter-spacing: 0;
+}
+.help-item .num { font-size: 24px; }
+.help-item h3, .projects h3, .tl h3, .role h3, .pub .title, .post .ttl { letter-spacing: -.005em; }
+.pub .venue, .role .where { font-family: var(--body); font-style: italic; font-size: 13px; }
+.review blockquote { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 21px; line-height: 1.22; }
+.contact-title { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.05; text-transform: uppercase; }
+
+/* ── HERO POSTER ─────────────────────── */
+.hero-text { max-width: 600px; }
+.poster-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+  font-family: var(--body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; }
+.poster-top sup { font-size: .8em; }
+.poster-top .r { text-align: right; }
+.poster-top em { font-style: normal; color: var(--forest); }
+
+.poster-frame { position: relative; margin: 92px 0 0; height: clamp(230px, 30vh, 290px);
+  border: 1.5px solid var(--ink); border-radius: 26px; background: #efefec; }
+.poster-frame .ph { position: absolute; left: 0; right: 0; bottom: 0; top: -84px; overflow: hidden;
+  border-radius: 0 0 25px 25px; display: flex; justify-content: center; pointer-events: none; }
+.poster-frame .ph img { height: 100%; width: auto; max-width: none; object-fit: contain; object-position: bottom;
+  filter: contrast(1.06) saturate(1.05); transform: translateY(3%); }
+.poster-frame .pill, .poster-frame .corner, .poster-frame .side { position: absolute; z-index: 2;
+  font-family: var(--body); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; }
+.poster-frame .pill { top: 14px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 9px; background: #efefec; }
+.poster-frame .tl-p { left: 14px; }
+.poster-frame .tr-p { right: 14px; background: var(--ink); color: #fff; }
+.poster-frame .corner { bottom: 13px; }
+.poster-frame .bl-p { left: 16px; }
+.poster-frame .br-p { right: 16px; }
+.poster-frame .side { top: 50%; transform: translateY(-50%); }
+.poster-frame .sl { left: 16px; }
+.poster-frame .sr { right: 16px; text-align: right; }
+.poster-frame .sr i { font-style: normal; color: var(--forest); }
+
+.poster-name { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: -.02em;
+  font-size: clamp(96px, 12.5vw, 196px); line-height: .8; margin-top: 18px; }
+.poster-name .n1 { display: block; }
+.poster-name .n2 { display: block; font-style: italic; font-weight: 500; font-size: .44em; line-height: .95; letter-spacing: -.01em; color: var(--forest); margin-top: .1em; }
+.hero-line { font-size: 16px; margin-top: 20px; max-width: 470px; }
+
+.help-head .label { font-size: clamp(40px, 4vw, 64px); }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .poster-frame { margin-top: 70px; height: 220px; border-radius: 22px; }
+  .poster-frame .ph { top: -64px; border-radius: 0 0 21px 21px; }
+  .poster-frame .side { display: none; }
+  .poster-name { font-size: clamp(84px, 27vw, 150px); }
+}
+
+/* ── fixes ── */
+.poster-name span.n1 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: 1em; color: var(--ink); line-height: .8; margin: 0; letter-spacing: -.02em; }
+.poster-name span.n2 { font-family: var(--display); }
+.poster-frame { background: #fff; }
+.poster-frame .pill { background: #fff; }
+
+/* ── POSTER ART (pure SVG/CSS) ── */
+.panel { position: relative; }
+.art { position: absolute; pointer-events: none; z-index: 0; }
+.panel > :not(.art):not(video) { position: relative; z-index: 1; }
+
+/* research: sunburst + notes */
+.art-burst { right: 4vw; top: 70px; width: min(38vw, 520px); }
+.art-burst svg { width: 100%; height: auto; display: block; }
+.art-burst line { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: butt; }
+.art-burst .note { position: absolute; font-family: var(--body); font-size: 10.5px; font-weight: 700; text-transform: uppercase; line-height: 1.15; }
+.art-burst .n-a { left: 0; top: calc(100% + 14px); }
+.art-burst .n-b { right: 0; top: calc(100% + 14px); text-align: right; }
+
+/* voices: blurred dark horizon (hourglass glow) */
+.p-voices { overflow: hidden; }
+.art-glow { inset: 0; }
+.art-glow i { position: absolute; left: 50%; width: 70vw; height: 300px; transform: translateX(-50%); border-radius: 50%; background: #000; filter: blur(55px); opacity: .9; }
+.art-glow i:first-child { top: -230px; }
+.art-glow i:last-child { bottom: -250px; opacity: .75; }
+.p-voices .review { background: rgba(255,255,255,.96); padding: 16px 18px 12px; border-top: 1px solid var(--ink); }
+.p-voices .voices-head { margin-top: 30px; }
+
+/* work: organic blobs */
+.art-blobs { right: 4vw; bottom: 34px; width: min(34vw, 460px); }
+.art-blobs svg { width: 100%; height: auto; display: block; }
+.art-blobs path { fill: var(--ink); }
+.p-work { padding-bottom: 220px !important; }
+
+/* writing: asterisk star */
+.art-star { right: 5vw; top: 50px; width: clamp(110px, 13vw, 190px); animation: spin 40s linear infinite; }
+.art-star svg { display: block; width: 100%; height: auto; }
+.art-star path { fill: var(--ink); }
+.art-star circle { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+
+/* contact: black poster with glowing lenses */
+.p-contact, .vertical .p-contact { background: #070707; color: #fff; max-width: none !important; overflow: hidden; }
+.vertical .p-contact { padding-left: max(4vw, calc((100vw - 1480px) / 2 + 4vw)); padding-right: max(4vw, calc((100vw - 1480px) / 2 + 4vw)); }
+.art-lens { left: 0; top: 50%; width: 62vw; max-width: 900px; height: 520px; transform: translateY(-50%); }
+.art-lens i { position: absolute; left: 4vw; right: 0; height: 150px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 40px 18px rgba(255,255,255,.85), 0 0 120px 40px rgba(255,255,255,.35); }
+.art-lens i:nth-child(1) { top: 40px; }
+.art-lens i:nth-child(2) { top: 185px; left: 8vw; right: 4vw; }
+.art-lens i:nth-child(3) { top: 330px; }
+.p-contact .contact-card { color: var(--ink); padding: 56px 0 56px 3vw; }
+.p-contact .contact-card .label { font-weight: 500; }
+.p-contact .contact-card .label .thin { color: var(--ink); }
+.p-contact .contact-title, .p-contact .contact-sub { color: var(--ink); max-width: 480px; }
+.p-contact .contact-links, .p-contact .footer-note { color: #fff; }
+.p-contact .kicker, .p-contact .small, .p-contact .footer-note { color: #bdbdbd; }
+.p-contact .contact-links .btn { border-color: #fff; color: #fff; }
+.p-contact .contact-links .btn:hover { background: #fff; color: #000; }
+.p-contact .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .art-burst { position: relative; right: auto; top: auto; width: 100%; margin: 0 0 54px; display: block; }
+  .art-blobs { width: 70vw; bottom: 24px; }
+  .p-work { padding-bottom: 160px !important; }
+  .art-star { width: 84px; top: 40px; right: 18px; }
+  .art-glow i { width: 120vw; }
+  .art-lens { width: 100%; top: 0; transform: none; height: 470px; }
+  .art-lens i { left: -10vw; right: -10vw; height: 140px; }
+  .art-lens i:nth-child(2) { top: 175px; left: -4vw; right: -14vw; }
+  .art-lens i:nth-child(3) { top: 310px; }
+  .p-contact .contact-card { padding: 40px 6px 30px; }
+  .p-contact .contact-links { margin-top: 70px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .art-star { animation: none; } }
+
+/* ── HERO v3: full poster, text left / framed portrait right ── */
+.p-hero, .vertical .p-hero { grid-template-columns: 1.05fr .95fr; align-items: end; gap: 4vw; min-height: min(100vh, 980px); }
+.hero-text { max-width: none; }
+.poster-top { max-width: 640px; }
+.poster-name { font-size: clamp(110px, 15vw, 240px); margin-top: 48px; }
+.hero-art { align-self: stretch; display: flex; align-items: flex-end; padding-bottom: 8px; }
+.hero-art .poster-frame { width: 100%; margin: 0; height: clamp(360px, 54vh, 540px); }
+.hero-art .poster-frame .ph { top: -110px; }
+
+/* ── MENTORING: quiet index list near the end ── */
+.p-help .help-head { display: block; }
+.p-help .label { font-size: clamp(40px, 4.4vw, 68px); }
+.help-intro { margin-top: 14px; max-width: 520px; color: var(--soft); font-size: 15px; }
+.p-help .help-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 28px; overflow: visible; padding: 0; margin-left: 0; margin-right: 0; }
+.p-help .help-list > li { flex: none; }
+.p-help .help-item { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 2px 12px; padding: 12px 0; min-height: 0; border-top: 1px solid var(--hair); }
+.p-help .help-item .num { grid-row: span 2; font-size: 20px; }
+.p-help .help-item h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.p-help .help-item p { grid-column: 2; margin: 0; font-size: 13px; }
+.p-help .help-item .go { grid-column: 3; grid-row: 1; padding: 0; font-size: 0; }
+.p-help .help-item .go::after { content: "↗"; font-size: 15px; }
+.p-help .help-item:hover h3 { color: var(--forest); }
+.p-help .swipe-hint { display: none !important; }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .p-hero, .vertical .p-hero { display: flex !important; flex-direction: column; min-height: 0; }
+  .hero-text { display: contents; }
+  .poster-top { order: 1; }
+  .hero-art { order: 2; margin-top: 90px !important; width: 100%; }
+  .hero-art .poster-frame { height: 300px; }
+  .hero-art .poster-frame .ph { top: -80px; }
+  .poster-name { order: 3; margin-top: 22px !important; font-size: clamp(84px, 27vw, 150px); }
+  .hero-line { order: 4; } .profiles { order: 5; }
+  .p-hero > * + * { margin-top: 0; }
+  .p-help .help-list { grid-template-columns: 1fr; }
+}
+
+/* hero v3 fixes */
+.p-hero, .vertical .p-hero { min-height: 0; align-items: center; }
+.poster-name, .poster-name span.n1, .poster-name span.n2 { text-transform: uppercase; }
+.poster-frame .tr-p { background: var(--ink); color: #fff; }
+.hero-art { justify-content: center; padding-top: 120px; }
+.hero-art .poster-frame { width: min(100%, 470px); height: auto; aspect-ratio: 1 / 1.02; }
+.hero-art .poster-frame .ph { top: -26%; display: block; }
+.hero-art .poster-frame .ph img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform: none; }
+.hero-art .poster-frame .side { display: none; }
+.hero-art .poster-frame .corner { background: #fff; padding: 2px 6px; border-radius: 4px; }
+@media (max-width: 899px), (max-height: 559px) {
+  .p-hero, .vertical .p-hero { align-items: stretch; }
+  .hero-art { padding-top: 0; margin-top: 110px !important; }
+  .hero-art .poster-frame { height: auto; width: min(100%, 400px); }
+  .hero-art .poster-frame .ph { top: -26%; }
+}
+
+/* art placement v2 */
+.pubs-head { position: relative; }
+.art-burst { position: relative; right: auto; top: auto; margin-left: auto; width: clamp(200px, 22vw, 320px); align-self: flex-end; pointer-events: none; }
+.art-burst .n-b { right: auto; left: calc(100% + 12px); top: auto; bottom: 0; text-align: left; white-space: nowrap; }
+.art-burst { margin-right: 110px; }
+.art-star { top: auto; bottom: 50px; right: 5vw; width: clamp(110px, 11vw, 160px); }
+.art-lens { width: 54vw; max-width: 820px; height: 560px; }
+.art-lens i { left: 0; right: 0; height: 200px; background: radial-gradient(closest-side, #fff 72%, rgba(255,255,255,.55) 86%, rgba(255,255,255,0) 100%); box-shadow: none; }
+.art-lens i:nth-child(1) { top: 20px; }
+.art-lens i:nth-child(2) { top: 180px; left: 3vw; right: -3vw; }
+.art-lens i:nth-child(3) { top: 340px; }
+.p-contact .contact-card { padding-left: 5vw; }
+.p-contact .footer-note { margin-top: 70px; }
+@media (max-width: 899px), (max-height: 559px) {
+  .art-star { bottom: 8px; width: 70px; }
+  .art-burst { margin: 18px 0 0; width: 60vw; } .art-burst .n-b { display: none; }
+  .art-lens { width: 100%; } .art-lens i { left: -20vw; right: -20vw; height: 180px; }
+  .art-lens i:nth-child(1) { top: 10px; } .art-lens i:nth-child(2) { top: 150px; left: -16vw; right: -24vw; } .art-lens i:nth-child(3) { top: 290px; }
+}
 </style>
 </head>
 <body>
@@ -702,13 +923,11 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 <section class="panel p-hero" id="hero">
   <div class="hero-text">
     <h1 class="sr-only">Adrita Rahman Tory</h1>
-    <div class="id-row">
-      <div class="hero-photo">
-        <img src="profile-web.jpg" alt="Portrait of Adrita Rahman Tory" width="600" height="771">
-      </div>
-      <p class="poster-meta">Independent<br>researcher<br><span>— Dhaka, BD</span></p>
+    <div class="poster-top">
+      <span>AI Safety &amp; Security <sup>&copy;</sup></span>
+      <span class="r">Independent researcher<br><em>Dhaka, BD</em></span>
     </div>
-    <p class="poster-name" aria-hidden="true">Adrita<span>Rahman Tory</span></p>
+    <p class="poster-name" aria-hidden="true"><span class="n1">Adrita</span><span class="n2">Rahman Tory</span></p>
     <p class="hero-line">AI safety &amp; security researcher. Currently Research Assistant and Project Manager at Cyber Research Hub, BUBT.</p>
 
     <div class="profiles">
@@ -719,21 +938,16 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
     </div>
   </div>
 
-  <div class="hero-help" id="help">
-    <div class="help-head">
-      <h2 class="label tilt-r sticker">Ways we can <span class="thin">work together</span></h2>
-      <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
-    </div>
-    <ul class="help-list">
-      <li><a class="card help-item" href="help/mentorship.html"><span class="num">01 /</span><h3>Research Mentorship</h3><p>You have a fuzzy idea. We turn it into a question you can actually answer, and a plan.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/research-projects.html"><span class="num">02 /</span><h3>Research Collaborations</h3><p>You have data or a half-done experiment. I help design it, run it and read the results honestly.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/ai-safety.html"><span class="num">03 /</span><h3>AI Safety &amp; Alignment</h3><p>Coming from security, ML or software? Where to start, what matters, and a first small project.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/technical-projects.html"><span class="num">04 /</span><h3>Technical &amp; Prototyping Work</h3><p>Turning an idea into code people can run: evaluation pipelines, scoring tools, prototypes.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/research-writing.html"><span class="num">05 /</span><h3>Academic Writing &amp; Submissions</h3><p>Your first paper or a stuck draft: structure, figures, where to submit, and replying to reviewers.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/career-guidance.html"><span class="num">06 /</span><h3>Career &amp; Pathway Guidance</h3><p>CVs, research statements and next steps into cybersecurity or AI safety.</p><span class="go">see how →</span></a></li>
-      <li><a class="card help-item" href="help/beyond-the-lab.html"><span class="num">07 /</span><h3>Beyond the Lab</h3><p>Ethics, power, poetry, and the human side of AI. Happy to just talk.</p><span class="go">see how →</span></a></li>
-      <li class="wide"><a class="card help-item cta-card" href="https://tidycal.com/adritatori456" target="_blank" rel="noopener"><span class="num">Not sure where to start?</span><h3>Book a call and tell me what you&rsquo;re working on</h3><p>Pick a time that suits you. We&rsquo;ll figure out together which of these fits.</p><span class="go">book a call ↗</span></a></li>
-    </ul>
+  <div class="hero-art">
+    <figure class="poster-frame">
+      <span class="pill tl-p">11 papers</span>
+      <span class="pill tr-p">AI safety</span>
+      <span class="corner bl-p">Cyber Research Hub</span>
+      <span class="corner br-p">BUBT</span>
+      <span class="side sl">( AI safety<br>&amp; security )</span>
+      <span class="side sr">Research<br>assistant <i>+</i><br>project<br>manager</span>
+      <div class="ph"><img src="profile-cutout.webp" alt="Portrait of Adrita Rahman Tory" width="700" height="900"></div>
+    </figure>
   </div>
 
   <svg class="doodle float hide-sm" style="right:3vw; top:calc(var(--navh) + 8px); width:48px; height:48px" viewBox="0 0 60 60" aria-hidden="true">
@@ -748,6 +962,7 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 
 <!-- ═══ RESEARCH + PAPERS ═══ -->
 <section class="panel p-research" id="research">
+
   <div class="r-left">
     <h2 class="label tilt-l sticker">Research</h2>
     <div class="areas" id="areas">
@@ -778,6 +993,10 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
     <h2 class="label tilt-r sticker">Papers</h2>
     <span class="hand" style="font-size:21px">click any paper to read the summary, open the PDF, or copy a citation</span>
     <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
+<div class="art-burst" aria-hidden="true">
+    <svg viewBox="0 0 400 210"><line x1="200" y1="200" x2="10.0" y2="200.0"/><line x1="200" y1="200" x2="11.9" y2="173.0"/><line x1="200" y1="200" x2="17.7" y2="146.5"/><line x1="200" y1="200" x2="27.2" y2="121.1"/><line x1="200" y1="200" x2="40.2" y2="97.3"/><line x1="200" y1="200" x2="56.4" y2="75.6"/><line x1="200" y1="200" x2="75.6" y2="56.4"/><line x1="200" y1="200" x2="97.3" y2="40.2"/><line x1="200" y1="200" x2="121.1" y2="27.2"/><line x1="200" y1="200" x2="146.5" y2="17.7"/><line x1="200" y1="200" x2="173.0" y2="11.9"/><line x1="200" y1="200" x2="200.0" y2="10.0"/><line x1="200" y1="200" x2="227.0" y2="11.9"/><line x1="200" y1="200" x2="253.5" y2="17.7"/><line x1="200" y1="200" x2="278.9" y2="27.2"/><line x1="200" y1="200" x2="302.7" y2="40.2"/><line x1="200" y1="200" x2="324.4" y2="56.4"/><line x1="200" y1="200" x2="343.6" y2="75.6"/><line x1="200" y1="200" x2="359.8" y2="97.3"/><line x1="200" y1="200" x2="372.8" y2="121.1"/><line x1="200" y1="200" x2="382.3" y2="146.5"/><line x1="200" y1="200" x2="388.1" y2="173.0"/><line x1="200" y1="200" x2="390.0" y2="200.0"/></svg>
+    <span class="note n-b">( how AI systems<br>fail, and how<br>to stop it )</span>
+  </div>
   </div>
   <div class="toolbar" role="group" aria-label="Filter publications">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -833,6 +1052,7 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 <!-- ═══ MENTEE REVIEWS ═══ -->
 <!-- Mentor/colleague recommendations: add a second block here when they arrive (copy a .review card). -->
 <section class="panel p-voices" id="voices">
+  <div class="art art-glow" aria-hidden="true"><i></i><i></i></div>
   <video class="bg-video" muted loop playsinline preload="none" data-src="reviews-bg.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="voices-inner">
     <div class="voices-head">
@@ -855,6 +1075,14 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 
 <!-- ═══ ONGOING, NEWS & PAST WORK ═══ -->
 <section class="panel p-work" id="work">
+  <div class="art art-blobs" aria-hidden="true">
+    <svg viewBox="0 0 520 140">
+      <path d="M40 30c28-22 70-8 72 22 2 26-22 30-14 54 6 20-30 34-52 18C22 110 4 92 14 70c8-18 8-28 26-40z"/>
+      <path d="M150 62c10-34 54-46 78-22 18 18 2 34 18 52 16 18-6 42-36 34-20-6-30 6-50-6-22-14-20-34-10-58z"/>
+      <path d="M300 20c22 8 26 30 44 34 22 4 40 20 32 42-8 24-38 18-52 34-16 18-48 6-50-20-2-22 10-28 4-48-6-24 2-50 22-42z"/>
+      <path d="M430 40c24-14 62 0 66 30 4 26-18 30-10 52-28 16-48 4-64 8-26 6-40-18-28-40 8-14 8-36 36-50z"/>
+    </svg>
+  </div>
   <div>
     <h2 class="label tilt-l sticker">Recent <span class="thin">news</span></h2>
     <ul class="news short" id="news">
@@ -929,6 +1157,7 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
 
 <!-- ═══ WRITING & CONTENT CREATION ═══ -->
 <section class="panel p-writing" id="writing">
+  <div class="art art-star" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M110.0 99.2 L196.0 100.0 L110.0 100.8Z M107.6 106.5 L167.9 167.9 L106.5 107.6Z M100.8 110.0 L100.0 196.0 L99.2 110.0Z M93.5 107.6 L32.1 167.9 L92.4 106.5Z M90.0 100.8 L4.0 100.0 L90.0 99.2Z M92.4 93.5 L32.1 32.1 L93.5 92.4Z M99.2 90.0 L100.0 4.0 L100.8 90.0Z M106.5 92.4 L167.9 32.1 L107.6 93.5Z"/><circle cx="100" cy="100" r="12"/></svg></div>
   <div id="essays">
     <h2 class="label tilt-l sticker">Essays <span class="thin">&amp; reflections</span></h2>
     <p class="small" style="margin-top:20px; max-width:440px">On ethics, power, poetry and being a person.</p>
@@ -989,8 +1218,27 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
   </div>
 </section>
 
+<!-- ═══ MENTORING & COLLABORATION (quiet list, near the end) ═══ -->
+  <section class="panel p-help" id="help">
+    <div class="help-head">
+      <h2 class="label">Mentoring <span class="thin">&amp; collaboration</span></h2>
+      <p class="help-intro">Alongside my own research, I mentor students and collaborate on projects. If one of these sounds like you, read more or get in touch.</p>
+      <span class="hand swipe-hint" aria-hidden="true">swipe →</span>
+    </div>
+    <ul class="help-list">
+      <li><a class="card help-item" href="help/mentorship.html"><span class="num">01 /</span><h3>Research Mentorship</h3><p>You have a fuzzy idea. We turn it into a question you can actually answer, and a plan.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/research-projects.html"><span class="num">02 /</span><h3>Research Collaborations</h3><p>You have data or a half-done experiment. I help design it, run it and read the results honestly.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/ai-safety.html"><span class="num">03 /</span><h3>AI Safety &amp; Alignment</h3><p>Coming from security, ML or software? Where to start, what matters, and a first small project.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/technical-projects.html"><span class="num">04 /</span><h3>Technical &amp; Prototyping Work</h3><p>Turning an idea into code people can run: evaluation pipelines, scoring tools, prototypes.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/research-writing.html"><span class="num">05 /</span><h3>Academic Writing &amp; Submissions</h3><p>Your first paper or a stuck draft: structure, figures, where to submit, and replying to reviewers.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/career-guidance.html"><span class="num">06 /</span><h3>Career &amp; Pathway Guidance</h3><p>CVs, research statements and next steps into cybersecurity or AI safety.</p><span class="go">see how →</span></a></li>
+      <li><a class="card help-item" href="help/beyond-the-lab.html"><span class="num">07 /</span><h3>Beyond the Lab</h3><p>Ethics, power, poetry, and the human side of AI. Happy to just talk.</p><span class="go">see how →</span></a></li>
+    </ul>
+  </section>
+
 <!-- ═══ CONTACT ═══ -->
 <section class="panel p-contact" id="contact">
+  <div class="art art-lens" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="contact-card">
     <h2 class="label tilt-r sticker">Let's <span class="thin">talk</span></h2>
     <p class="hand contact-title">open to research collaborations, mentoring and good conversations.</p>
