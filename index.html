@@ -571,9 +571,9 @@ h3.sub::after { border-top: 1px solid var(--ink); }
 .vertical .p-hero { padding-top: calc(var(--navh) + 46px); align-items: start; }
 .hero-text .kicker { margin-bottom: 26px; }
 .id-row { align-items: flex-end; gap: 22px; }
-.hero-photo { width: min(12vw, 170px); min-width: 110px; }
-.hero-photo img { filter: grayscale(1) contrast(1.05); transition: filter .5s; }
-.hero-photo:hover img { filter: none; }
+.hero-photo { width: min(15vw, 210px); min-width: 120px; }
+.profiles { margin-top: 28px; }
+.hero-photo img { aspect-ratio: 400/500; object-fit: contain; }
 .poster-meta { font-family: var(--body); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; line-height: 1.7; }
 .poster-meta span { color: var(--forest); font-weight: 500; }
 .poster-name { font-family: var(--display); text-transform: uppercase; font-size: clamp(84px, 11.5vw, 188px); line-height: .82; letter-spacing: -.01em; margin-top: 22px; }
@@ -701,16 +701,12 @@ dialog.reader::backdrop { background: rgba(255,255,255,.75); backdrop-filter: bl
     <h1 class="sr-only">Adrita Rahman Tory</h1>
     <div class="id-row">
       <div class="hero-photo">
-        <img src="profile-web.jpg" alt="Portrait of Adrita Rahman Tory" width="600" height="771">
+        <img src="avatar.svg" alt="Illustrated portrait of Adrita: long curly hair with green streaks, smiling" width="400" height="500">
       </div>
       <p class="poster-meta">AI safety<br>security<br>&amp; alignment<br><span>— Dhaka, BD</span></p>
     </div>
     <p class="poster-name" aria-hidden="true">Adrita<span>Rahman Tory</span></p>
 
-    <div class="hero-intro">
-      <p>I study how <b>AI systems</b> get attacked, fooled and misused, and I build small tools that help people check them.</p>
-      <p>I also write essays and poems, mostly about ethics, power and what we owe each other.</p>
-    </div>
     <div class="profiles">
       <a class="btn" href="https://scholar.google.com/citations?user=YHeHjMMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a class="btn" href="https://github.com/adritatori" target="_blank" rel="noopener">GitHub ↗</a>
