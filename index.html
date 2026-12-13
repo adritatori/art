@@ -1152,6 +1152,89 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 .p-voices .label::before { color: #000; filter: invert(1); }
 @media (max-width: 899px), (max-height: 559px) { .vertical .p-research .areas { grid-template-columns: 1fr; } .projects .card { grid-template-columns: 1fr; } }
 
+
+/* ═══ ONE ROW SYSTEM: left meta (22%) | title | detail — hairlines between rows ═══ */
+:root { --lc: minmax(120px, 18%); }
+/* experience */
+.xlist { margin-top: 30px; border-bottom: 1px solid var(--hair); }
+.xrow { display: grid; grid-template-columns: var(--lc) minmax(220px, 1fr) 1.35fr; gap: 8px 4vw; padding: 26px 0; border-top: 1px solid var(--hair); align-items: start; }
+.xl { font-size: 12px; line-height: 1.5; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.xm h3 { font-size: 19px; font-weight: 400; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.1; }
+.xm h3 .small { text-transform: none; font-size: 12px; letter-spacing: 0; }
+.where { font-family: var(--display); font-style: normal !important; font-size: 13px; color: var(--soft); margin-top: 6px; }
+.xr { list-style: none; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+.xr li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+.xr li::before { content: "—"; position: absolute; left: 0; color: var(--faint); }
+.xr b { color: var(--ink); font-weight: 500; }
+.small-rows .xrow { padding: 16px 0; }
+.small-rows .xm h3 { font-size: 15px; }
+.small-rows .xr { margin: 0; }
+.p-work h3.sub { margin-top: 60px; }
+
+/* news: same rows */
+.p-news .news { max-width: none; margin-top: 30px; border-bottom: 1px solid var(--hair); }
+.p-news .news::before { display: none; }
+.p-news .news li, .p-news .news li.hot { display: grid; grid-template-columns: var(--lc) 1fr; gap: 0 4vw; padding: 18px 0; margin: 0; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.5; }
+.p-news .news li::before { display: none; }
+.p-news .news .when { font-size: 12px !important; margin: 4px 0 0; }
+.p-news .news-more { margin-top: 18px; }
+
+/* research areas: same rows (single column) */
+.vertical .p-research .areas { grid-template-columns: 1fr; column-gap: 0; border-bottom: 1px solid var(--hair); }
+.p-research .area { grid-template-columns: var(--lc) minmax(220px, 1fr) 1.35fr; gap: 0 4vw; padding: 20px 0; }
+.p-research .area::before { padding-top: 5px; }
+.p-research .area > div { display: contents; }
+.p-research .area h3 { grid-column: 2; font-size: 19px; }
+.p-research .area p { grid-column: 3; margin: 0; }
+.p-research .area p:not(.see) { grid-row: 1; }
+.p-research .area .see { grid-row: 2; margin-top: 4px; }
+
+/* projects: same rows */
+.projects .card { grid-template-columns: var(--lc) minmax(220px, 1fr) 1.35fr; gap: 8px 4vw; padding: 26px 0; }
+.projects .card h3 { font-size: 19px; font-weight: 400; }
+.projects .tag { line-height: 1.5; height: auto; }
+.r-proj h3.sub { margin-top: 40px; }
+
+/* papers grid keeps cards but lines up with the page */
+.pub-grid { margin-top: 26px; }
+
+/* reviews: full-bleed black band */
+.vertical .p-voices { width: 100%; margin: 0; padding-left: max(4vw, calc((100vw - 1480px) / 2 + 4vw)); padding-right: max(4vw, calc((100vw - 1480px) / 2 + 4vw)); }
+.vertical .voices-inner { max-width: none; }
+.p-voices .voices-head::before { font-size: 90px; height: 40px; }
+
+/* contact: heading + button, then mentoring rows, then icons */
+.panel.p-contact > .sk-plane { top: 110px; right: 4vw; width: 180px; }
+.help-sub .sk-bulb { display: none; }
+.help-block { margin-top: 70px; }
+.help-block .help-list { grid-template-columns: 1fr !important; border-bottom: 1px solid var(--hair); }
+.help-block .help-item { grid-template-columns: var(--lc) minmax(220px, 1fr) 1.35fr auto; gap: 0 4vw; padding: 16px 0; }
+.help-block .help-item .num { grid-row: 1; }
+.help-block .help-item h3 { grid-column: 2; }
+.help-block .help-item p { grid-column: 3; grid-row: 1; }
+.help-block .help-item .go { grid-column: 4; }
+
+@media (max-width: 899px), (max-height: 559px) {
+  .xrow, .p-research .area, .projects .card, .help-block .help-item, .p-news .news li, .p-news .news li.hot { grid-template-columns: 1fr; gap: 6px; }
+  .xrow > *, .p-research .area h3, .p-research .area p, .help-block .help-item > *, .projects .card > *, .projects .card::before { grid-column: 1 !important; grid-row: auto !important; }
+  .help-block .help-item .go { display: none; }
+  .panel.p-contact > .sk-plane { width: 120px; }
+}
+
+/* fixes */
+.p-news .news li, .p-news .news li.hot { display: block; position: relative; padding-left: calc(18% + 4vw); }
+.p-news .news .when { position: absolute; left: 0; top: 18px; margin: 3px 0 0 !important; }
+.vertical .p-work { display: block !important; }
+.projects .card { grid-template-rows: auto auto 1fr auto; }
+.projects .card::before { grid-row: 1 / span 4; }
+.projects .card p { grid-row: 1 / span 3; }
+.projects .card .acts { grid-row: 4; margin-top: 4px; }
+.projects .card h3 { margin-top: 10px; }
+@media (max-width: 899px), (max-height: 559px) {
+  .p-news .news li, .p-news .news li.hot { padding-left: 0; }
+  .p-news .news .when { position: static; display: block; margin-bottom: 4px !important; }
+}
+.p-news .news.short li:nth-child(n+4) { display: none; }
 </style>
 </head>
 <body>
@@ -1318,56 +1401,40 @@ h3.sub::after { border-top: 1px solid var(--hair); }
 
 <!-- ═══ EXPERIENCE ═══ -->
 <section class="panel p-work" id="work">
-  <div>
-    <h2 class="label">Experience</h2>
-    <div class="roles" id="roles">
-      <div class="role card">
-        <h3>University Research Assistant</h3>
-        <p class="where">Bangladesh University of Business &amp; Technology</p>
-        <p class="meta">May 2025 – Aug 2026 · supervised by Md. Saiful Rahman (BUBT)</p>
-        <ul class="star-list">
-          <li>Research on AI-based cyber threat detection and adversarial AI, including experimental evaluations.</li>
-          <li>Contributed to papers: figures, summarising findings, writing and documentation.</li>
-          <li>Built research capacity in cybersecurity through workshops and one-on-one mentoring.</li>
-        </ul>
-      </div>
-      <div class="role card now">
-        <span class="tag live">current</span>
+  <h2 class="label">Experience</h2>
+  <div class="xlist" id="roles">
+    <div class="xrow">
+      <p class="xl">Jul 2024 – Present<span class="tag live">current</span></p>
+      <div class="xm">
         <h3>Research Assistant <span class="small">(part-time)</span></h3>
-        <p class="where">Cyber Research Hub, BUBT</p>
-        <p class="meta">Jul 2024 – Present · supervised by Dr. Khondokar Fida Hasan (UNSW)</p>
-        <ul class="star-list">
-          <li>Supported research on privacy-preserving 6G infrastructure, federated learning, and explainable, trustworthy AI in cybersecurity; ran evaluations and helped build prototypes.</li>
-          <li>Kept research activities in line with privacy, governance and policy requirements across Australian and global contexts.</li>
-          <li>Mentored undergraduate researchers on methods, experiments and writing, several of whom have now published their first papers.</li>
-          <li><b>Project Manager (part-time), since Dec 2026:</b> lead delivery of an ongoing government-funded innovation project, alongside my research role at the lab.</li>
-        </ul>
+        <p class="where">Cyber Research Hub, BUBT · supervised by Dr. Khondokar Fida Hasan (UNSW)</p>
       </div>
+      <ul class="xr">
+        <li>Supported research on privacy-preserving 6G infrastructure, federated learning, and explainable, trustworthy AI in cybersecurity; ran evaluations and helped build prototypes.</li>
+        <li>Kept research activities in line with privacy, governance and policy requirements across Australian and global contexts.</li>
+        <li>Mentored undergraduate researchers on methods, experiments and writing, several of whom have now published their first papers.</li>
+        <li><b>Project Manager (part-time), since Dec 2026:</b> lead delivery of an ongoing government-funded innovation project, alongside my research role at the lab.</li>
+      </ul>
     </div>
-    <p class="kicker" id="earlier" style="margin-top:20px">earlier work</p>
-    <div class="timeline h4">
-      <div class="tl">
-        <span class="when">Jan 2023 – Jul 2024</span>
-        <h3>Software Engineer (part-time)</h3>
-        <p class="where">Sun Co. Ltd., Dhaka</p>
+    <div class="xrow">
+      <p class="xl">May 2025 – Aug 2026</p>
+      <div class="xm">
+        <h3>University Research Assistant</h3>
+        <p class="where">Bangladesh University of Business &amp; Technology · supervised by Md. Saiful Rahman (BUBT)</p>
       </div>
-      <div class="tl">
-        <span class="when">Jul – Dec 2022</span>
-        <h3>Intern, Software Engineering</h3>
-        <p class="where">Sun Co. Ltd., Dhaka</p>
-      </div>
-      <div class="tl">
-        <span class="when">Mar 2020 – Jun 2021</span>
-        <h3>RPL/RTO Trainer</h3>
-        <p class="where">Bangladesh Technical Education Board, Dhaka</p>
-      </div>
-      <div class="tl">
-        <span class="when">2019 – 2022</span>
-        <h3>Guest Trainer, IT &amp; Web Development</h3>
-        <p class="where">Ideal Institute of Technology, Rishda Bangladesh, Kaizen IT Ltd, Technical Teachers' Training College, New Trizon IT</p>
-        <p>Course-based training in IT operations, web development and graphic design across five institutes.</p>
-      </div>
+      <ul class="xr">
+        <li>Research on AI-based cyber threat detection and adversarial AI, including experimental evaluations.</li>
+        <li>Contributed to papers: figures, summarising findings, writing and documentation.</li>
+        <li>Built research capacity in cybersecurity through workshops and one-on-one mentoring.</li>
+      </ul>
     </div>
+  </div>
+  <h3 class="sub" id="earlier">Earlier work</h3>
+  <div class="xlist small-rows">
+    <div class="xrow"><p class="xl">Jan 2023 – Jul 2024</p><div class="xm"><h3>Software Engineer (part-time)</h3></div><p class="xr where">Sun Co. Ltd., Dhaka</p></div>
+    <div class="xrow"><p class="xl">Jul – Dec 2022</p><div class="xm"><h3>Intern, Software Engineering</h3></div><p class="xr where">Sun Co. Ltd., Dhaka</p></div>
+    <div class="xrow"><p class="xl">Mar 2020 – Jun 2021</p><div class="xm"><h3>RPL/RTO Trainer</h3></div><p class="xr where">Bangladesh Technical Education Board, Dhaka</p></div>
+    <div class="xrow"><p class="xl">2019 – 2022</p><div class="xm"><h3>Guest Trainer, IT &amp; Web Development</h3></div><p class="xr where">Ideal Institute of Technology, Rishda Bangladesh, Kaizen IT Ltd, Technical Teachers' Training College, New Trizon IT</p></div>
   </div>
 </section>
 
